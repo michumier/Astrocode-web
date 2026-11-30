@@ -15,4 +15,15 @@
 .por-que__fila svg { flex-shrink: 0; margin-top: 3px; color: var(--ac-turquesa); }
 .por-que__fila strong { color: var(--ac-texto); }
 .por-que__fila code { font-family: var(--ac-mono); background: var(--ac-relieve); padding: 1px 5px; border-radius: 5px; color: var(--ac-texto); }
-.por-que__leccion { align-self: flex-start; margin-top: 2px; }
+/* Los títulos largos («Tipos de datos: números, texto y verdadero/falso») bajan de línea
+   en lugar de salirse de la columna */
+.por-que__leccion {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 2px;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  padding-block: 6px;
+}
+.por-que__leccion svg { flex-shrink: 0; }

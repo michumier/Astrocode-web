@@ -236,6 +236,8 @@
   flex-direction: column;
   min-width: 0;
   max-height: calc(100vh - 69px);
+  /* Lo que se desplaza es la lista; el panel recorta para que su contenido no alargue la página */
+  overflow: hidden;
   position: sticky;
   top: 0;
   animation: panel-entrar 280ms var(--ac-ease-out);
@@ -299,6 +301,19 @@
   flex-direction: column;
   gap: 4px;
   overflow-y: auto;
+  /* Sin min-height: 0 la lista no encoge (es un hijo flex), se salía del panel y alargaba la página */
+  flex: 1;
+  min-height: 0;
+  /* Al llegar al final de la lista, la rueda no sigue bajando la página */
+  overscroll-behavior: contain;
+}
+
+/* Con el panel abierto en escritorio, la página mide justo la ventana: la barra arriba y,
+   debajo, el mapa y el panel ocupando el resto. Solo se desplaza la lista del panel. */
+@media (min-width: 901px) {
+  .mapa-pagina:has(> .mapa--panel) { height: 100vh; height: 100dvh; min-height: 0; }
+  .mapa--panel { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .mapa--panel .panel-planeta { max-height: none; min-height: 0; }
 }
 
 .panel-planeta__item {
