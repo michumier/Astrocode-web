@@ -15,13 +15,10 @@ export interface PlanetParticlesHandle {
   explode: (x: number, y: number) => void;
 }
 
-const COLORS = [
-  '#4fc3f7', '#2196f3', '#ff7043', '#ff9800',
-  '#ffb74d', '#ce93d8', '#81c784', '#64b5f6',
-  '#f06292', '#ffd54f', '#4dd0e1', '#aed581'
-];
+// Los colores de la marca (oro, turquesa y blanco estelar) en lugar del arcoíris de antes
+const COLORS = ['#f4b942', '#f8d27e', '#5cc8c2', '#9fe3de', '#eef3f7'];
 
-const PARTICLE_COUNT = 60;
+const PARTICLE_COUNT = 36;
 
 const PlanetParticles = forwardRef<PlanetParticlesHandle, { className?: string }>(({ className }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -30,16 +27,25 @@ const PlanetParticles = forwardRef<PlanetParticlesHandle, { className?: string }
 
   useImperativeHandle(ref, () => ({
     explode(x: number, y: number) {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      // Sin «reducir movimiento» solamente: el confeti es decorativo
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      // Se mide en cada estallido: el sistema cambia de escala con la ventana y entra con un zoom,
+      // y un tamaño guardado al montar dejaba las partículas descolocadas
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
       const particles: Particle[] = [];
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const angle = (Math.PI * 2 * i) / PARTICLE_COUNT + (Math.random() - 0.5) * 0.3;
-        const speed = 2 + Math.random() * 5;
+        const speed = 1.5 + Math.random() * 3.5;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: 2 + Math.random() * 4,
+          size: 1.5 + Math.random() * 2.5,
           color: COLORS[Math.floor(Math.random() * COLORS.length)],
           alpha: 1,
           decay: 0.008 + Math.random() * 0.015,

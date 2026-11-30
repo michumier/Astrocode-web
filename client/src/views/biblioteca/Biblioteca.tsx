@@ -65,7 +65,8 @@ const LeccionesDe: React.FC<{ planeta: PlanetaRuta }> = ({ planeta }) => {
           const vista = s.estado === 'hecho';
           const abierta = vista || s.estado === 'siguiente' || s.estado === 'pendiente';
           return (
-            <li key={l.id} className={`biblioteca__leccion ${vista ? 'vista' : ''} ${abierta ? '' : 'cerrada'}`}>
+            <li key={l.id} className={`biblioteca__leccion ${vista ? 'vista' : ''} ${abierta ? '' : 'cerrada'}`}
+              title={abierta ? undefined : 'Aún no has llegado'}>
               <span className="biblioteca__leccion-icono" aria-hidden="true">
                 {vista ? <CircleCheck size={18} /> : abierta ? <BookOpen size={18} /> : <Lock size={16} />}
               </span>

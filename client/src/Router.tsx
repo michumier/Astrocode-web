@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useLayoutEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { gql, useQuery, useApolloClient } from '@apollo/client';
 import Acceso from './views/acceso/Acceso';
@@ -127,9 +127,18 @@ const RutaLeccion: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
   return <VistaLeccion key={id} leccionId={String(id)} onLogout={onLogout} alSiguiente={alSiguiente} />;
 };
 
+// Cada pantalla nueva empieza arriba (sin esto, la lección se abría con el scroll que traía
+// la Biblioteca). Los enlaces con #ancla se dejan al navegador.
+const useArribaAlCambiar = (ruta: string, ancla: string) => {
+  useLayoutEffect(() => {
+    if (!ancla) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [ruta, ancla]);
+};
+
 const Rutas: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  useArribaAlCambiar(location.pathname, location.hash);
   const [autenticado, setAutenticado] = useState(() => {
     const ok = tokenValido();
     if (!ok) borrarSesion();
