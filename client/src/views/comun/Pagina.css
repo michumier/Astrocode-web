@@ -1,7 +1,10 @@
 /* Páginas del alumno con barra y título (fase 6.5) */
 .pagina {
   min-height: 100vh;
-  background: var(--ac-noche);
+  /* Un brillo muy tenue arriba, como el del mapa, para que las páginas no sean un plano liso */
+  background:
+    radial-gradient(ellipse 70% 420px at 50% -120px, rgba(92, 200, 194, 0.07), transparent 70%),
+    var(--ac-noche);
   color: var(--ac-texto);
   font-family: var(--ac-ui);
   font-size: 15px;

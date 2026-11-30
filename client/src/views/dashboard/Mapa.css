@@ -103,6 +103,8 @@
 }
 
 .mapa__proximo-fila b { color: var(--ac-texto); }
+/* El premio no se parte en dos líneas («+100 / pts») */
+.mapa__proximo-fila > :last-child { flex-shrink: 0; white-space: nowrap; color: var(--ac-oro); font-weight: 600; }
 
 .mapa__barra {
   height: 10px;
@@ -341,6 +343,21 @@
 .panel-planeta__cabecera .panel-planeta__tema { margin-top: 2px; color: var(--ac-texto-2); font-weight: 600; }
 .panel-planeta__conquistado { display: inline-flex; align-items: center; gap: 6px; color: var(--ac-turquesa); font-weight: 600; }
 .mapa__tema { margin: -6px 0 10px; color: var(--ac-suave); font-size: 14px; }
+
+/* ---------- Escritorio con poca altura (portátil a pantalla completa) ----------
+   El mapa cabe entero en la ventana: el sistema solar se encoge con la altura disponible
+   en lugar de empujar la página hacia abajo y dejar un hueco vacío al hacer scroll. */
+@media (min-width: 1241px) {
+  .mapa__centro { min-height: 0; }
+  .mapa__escala .ss-sistema {
+    transform: scale(var(--ss-escala, 1));
+    margin: calc(-322px * (1 - var(--ss-escala, 1)));
+  }
+}
+@media (min-width: 1241px) and (max-height: 900px) { .mapa__escala .ss-sistema { --ss-escala: 0.84; } }
+@media (min-width: 1241px) and (max-height: 800px) { .mapa__escala .ss-sistema { --ss-escala: 0.74; } }
+@media (min-width: 1241px) and (max-height: 720px) { .mapa__escala .ss-sistema { --ss-escala: 0.62; } }
+@media (min-width: 1241px) and (max-height: 640px) { .mapa__escala .ss-sistema { --ss-escala: 0.52; } }
 
 /* ---------- Pantallas medianas y móvil ---------- */
 @media (max-width: 1240px) {

@@ -164,7 +164,8 @@
 .biblioteca__leccion-titulo { flex: 1; min-width: 0; font-size: 14px; }
 .biblioteca__leccion.cerrada .biblioteca__leccion-titulo { color: var(--ac-tenue); }
 .biblioteca__leccion.cerrada .biblioteca__leccion-icono { color: var(--ac-tenue); }
-.biblioteca__pendiente { color: var(--ac-tenue); font-size: 12px; white-space: nowrap; }
+/* El candado ya lo dice: el texto queda para los lectores de pantalla y el título usa todo el ancho */
+.biblioteca__pendiente { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (hover: hover) { .biblioteca__leccion:not(.cerrada):hover { background: var(--ac-relieve); } }
 
 .biblioteca__cuando { margin: -4px 0 0; color: var(--ac-turquesa); font-size: 14px; font-weight: 600; }

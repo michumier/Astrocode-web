@@ -1,0 +1,48 @@
+/* Movimiento al cambiar de pantalla (fase 15).
+   La barra superior no se mueve: es lo que se queda. Solo entra el contenido, de arriba abajo,
+   con un retardo corto entre bloques. Solo opacidad y transform; sin rebote. */
+
+@keyframes ac-entrar {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes ac-acercar {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes ac-aparecer {
+  from { opacity: 0; }
+}
+
+/* «backwards» (y no «both»): al terminar no queda ningún transform puesto, así que no cambia
+   el apilado ni rompe los elementos fijos que haya dentro */
+:is(.pagina__cuerpo, .mapa__columna, .ejercicio__cuerpo, .reto__cuerpo) > * {
+  animation: ac-entrar 320ms var(--ac-ease-out) backwards;
+}
+
+:is(.pagina__cuerpo, .mapa__columna, .ejercicio__cuerpo, .reto__cuerpo) > :nth-child(2) { animation-delay: 50ms; }
+:is(.pagina__cuerpo, .mapa__columna, .ejercicio__cuerpo, .reto__cuerpo) > :nth-child(3) { animation-delay: 100ms; }
+:is(.pagina__cuerpo, .mapa__columna, .ejercicio__cuerpo, .reto__cuerpo) > :nth-child(n + 4) { animation-delay: 150ms; }
+
+/* La columna derecha del mapa entra un poco después que la izquierda */
+.mapa__columna:not(.mapa__izq) > * { animation-delay: 80ms; }
+.mapa__columna:not(.mapa__izq) > :nth-child(n + 2) { animation-delay: 130ms; }
+
+/* El sistema solar se acerca en lugar de subir */
+.mapa__centro {
+  animation: ac-acercar 420ms var(--ac-ease-out) backwards;
+}
+
+/* Los saltos del índice de la Biblioteca se deslizan */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Con «reducir movimiento», nada se desplaza: solo un fundido corto */
+@media (prefers-reduced-motion: reduce) {
+  :is(.pagina__cuerpo, .mapa__columna, .ejercicio__cuerpo, .reto__cuerpo) > *,
+  .mapa__centro {
+    animation: ac-aparecer 180ms ease-out backwards;
+    animation-delay: 0ms;
+  }
+}
